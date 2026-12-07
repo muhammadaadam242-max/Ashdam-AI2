@@ -1,7 +1,0 @@
-jobs:
-  ai:
-    runs-on: ubuntu-latest
-    steps:
-      - run: python script.py
-        env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}  # injected securely
