@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ashdam AI">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Ashdam AI – weekly content planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--surface:#f4fbf6;--ink:#0e2a1b;--muted:#54705f;--line:#d5eadb;--teal:#0f5132;--gold:#c8f169;--pink:#17824a;--onteal:#fff;--serif:"Fraunces","Noto Serif","Noto Naskh Arabic",Georgia,serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 85% -5%,#e3f7ea,transparent 70%),#fff;color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Devanagari",sans-serif;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 20px 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:22px;color:var(--teal)}
+.top select{width:auto;min-width:130px;border-radius:99px;background:#fff;padding:8px 14px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;padding:48px 0 56px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:28px 0 36px}}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,7.4vw,80px);line-height:1.02;letter-spacing:-.025em;margin:0 0 28px;color:var(--teal)}
+.cta{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:99px}
+.cta:hover{background:#0b3d26}
+.art{position:relative;height:320px}
+.orb{position:absolute;inset:-6% -4% 0 6%;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:radial-gradient(circle at 30% 25%,#f0fbe0,#b9ecc9 55%,#5fcf8f)}
+.rhythm{position:absolute;inset:auto 14% 8% 14%;display:flex;align-items:flex-end;gap:10px;height:76%}
+.rhythm i{flex:1;height:var(--h);border-radius:99px;background:#fff;box-shadow:0 10px 24px rgba(15,81,50,.18);transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*90ms)}
+.rhythm i:nth-child(3){background:var(--gold)}
+.rhythm i:nth-child(6){background:var(--teal)}
+@keyframes grow{from{transform:scaleY(.05)}}
+@media(prefers-reduced-motion:reduce){.rhythm i{animation:none}html{scroll-behavior:auto}}
+.grid{display:grid;grid-template-columns:330px 1fr;gap:28px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px}
+.form{background:var(--teal);border:0;color:#fff;padding:24px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+textarea{min-height:120px;resize:vertical}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{width:100%;margin-top:20px;font:inherit;font-weight:800;font-size:16px;padding:14px;border:0;border-radius:99px;background:var(--gold);color:#0e2a1b;cursor:pointer}
+.go:active{transform:scale(.98)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+.form .hint{color:#a9d6bb}
+.dna{display:none;margin-bottom:18px;background:#fff}
+h2{font-family:var(--serif);font-weight:700;font-size:24px;margin:0 0 12px;color:var(--teal)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13px}
+.stats{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.stats b{color:var(--teal);font-family:var(--serif);font-size:28px;display:block;line-height:1.1}
+.empty{color:var(--muted);padding:64px 16px;text-align:center;background:#fff;border-style:dashed}
+.days{display:grid;gap:14px}
+.day{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;grid-template-columns:88px 1fr;gap:14px}
+@media(max-width:480px){.day{grid-template-columns:1fr}}
+.dn{font-family:var(--serif);font-weight:700;font-size:26px;color:var(--teal);line-height:1.1}
+.dn small{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:4px}
+.fmt{display:inline-block;font-size:12px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--gold);color:#0e2a1b;margin-bottom:8px}
+.hook{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.3;margin:0 0 6px}
+.cap{white-space:pre-wrap;font-size:14.5px;color:#2f4a3b;margin:0 0 10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.copy{font:inherit;font-size:13px;padding:6px 14px;border-radius:99px;border:1px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer}
+.copy:hover{background:var(--teal);color:#fff}
+@media (display-mode:standalone){.hero{padding:16px 0 24px}.art{height:210px}h1{font-size:clamp(34px,9vw,56px)}}
+button,a,select{-webkit-tap-highlight-color:transparent}
+body{overscroll-behavior-y:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><div class="brand"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true" style="filter:drop-shadow(0 4px 8px rgba(15,81,50,.3))"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a9d65"/><stop offset="1" stop-color="#0a3a24"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cdeedb"/></linearGradient><linearGradient id="lg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efffb8"/><stop offset="1" stop-color="#a6dc3a"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg1)"/><path d="M0 16C0 7 7 0 16 0h16c9 0 16 7 16 16v2C34 12 14 12 0 20z" fill="#fff" opacity=".12"/><rect x=".75" y=".75" width="46.5" height="46.5" rx="13.3" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/><rect x="11" y="28" width="7" height="10" rx="3.5" fill="url(#lg2)" opacity=".8"/><rect x="20.5" y="20" width="7" height="18" rx="3.5" fill="url(#lg2)"/><rect x="30" y="9" width="7" height="29" rx="3.5" fill="url(#lg3)"/><path d="M14.5 11l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="#efffb8"/></svg>Ashdam AI</div><select id="lang" aria-label="Language"></select></nav>
+<section class="hero">
+<div><h1 data-k="h1"></h1><a class="cta" href="#planner" data-k="go"></a></div>
+<div class="art" aria-hidden="true"><div class="orb"></div><div class="rhythm"><i style="--h:38%;--d:0"></i><i style="--h:58%;--d:1"></i><i style="--h:92%;--d:2"></i><i style="--h:50%;--d:3"></i><i style="--h:72%;--d:4"></i><i style="--h:100%;--d:5"></i><i style="--h:46%;--d:6"></i></div></div>
+</section>
+<div class="grid" id="planner">
+<section class="panel form">
+<label for="biz" data-k="biz"></label>
+<input id="biz" value="Sunrise Studio" autocomplete="off">
+<label for="city" data-k="city"></label>
+<input id="city" value="Lisbon" autocomplete="off">
+<label for="niche" data-k="niche"></label>
+<select id="niche"></select>
+<label for="posts" data-k="posts"></label>
+<textarea id="posts">New collection is here! Prices start at 25, message us to order 🔥
+Which colour do you like more, pink or green? 😍
+Free delivery on orders this weekend
+Thank you to everyone who trusted us this month ❤️</textarea>
+<button class="go" id="go" type="button" data-k="go"></button>
+<div class="hint" data-k="demo"></div>
+</section>
+<main>
+<section class="panel dna" id="dna" aria-live="polite"></section>
+<section id="out" aria-live="polite"></section>
+</main>
+</div>
+</div>
+<script>
+var LANGS={
+en:{n:"English",h1:"Your week of posts, planned in one tap.",biz:"Business name",city:"City",niche:"What do you sell?",nn:["Fashion and fabrics","Food and snacks","Beauty and hair","Phones and gadgets"],posts:"Paste your last posts (one per line)",go:"Plan my week",demo:"Demo mode: plans come from built-in templates, not a live AI model.",empty:"Your plan will show up here. Tap “Plan my week”.",plan:"Week plan for ",style:"Your content style",read:"posts read",words:"words per post",emoji:"use emoji",ask:"ask a question",copy:"Copy caption",copied:"Copied",best:"Best time",t1:"Add the price to more posts. It is the first thing buyers ask.",t2:"Ask a question in some posts to get more comments.",p:["fashion","food","beauty","tech"],h:["Behind the scenes: how it all comes together","{P}: new this week, swipe to see more","What should we feature next? You choose","Three quick tips on {p}","What a customer said about us this week","Prices and how to order, save this post","Opening hours and last orders this weekend"],c:["Message us to order","Tap the link in our bio","Comment “PRICE” and we will reply","Share with someone who needs this"],loc:"Based in {c}, with delivery"},
+es:{n:"Español",h1:"Tu semana de publicaciones, planificada en un toque.",biz:"Nombre del negocio",city:"Ciudad",niche:"¿Qué vendes?",nn:["Moda y telas","Comida y snacks","Belleza y cabello","Móviles y gadgets"],posts:"Pega tus últimas publicaciones (una por línea)",go:"Planificar mi semana",demo:"Modo demo: los planes salen de plantillas, no de una IA en vivo.",empty:"Tu plan aparecerá aquí. Pulsa «Planificar mi semana».",plan:"Plan semanal de ",style:"Tu estilo de contenido",read:"publicaciones leídas",words:"palabras por publicación",emoji:"usan emojis",ask:"con pregunta",copy:"Copiar texto",copied:"Copiado",best:"Mejor hora",t1:"Añade el precio en más publicaciones. Es lo primero que preguntan.",t2:"Haz una pregunta en algunas publicaciones para recibir más comentarios.",p:["moda","cocina","belleza","tecnología"],h:["Detrás de cámaras: así se hace todo","{P}: novedades de la semana, desliza para ver más","¿Qué mostramos después? Tú eliges","Tres consejos rápidos sobre {p}","Lo que dijo un cliente de nosotros esta semana","Precios y cómo pedir, guarda esta publicación","Horario y últimos pedidos del fin de semana"],c:["Escríbenos para pedir","Pulsa el enlace de la bio","Comenta «PRECIO» y te respondemos","Comparte con quien lo necesite"],loc:"Estamos en {c}, con envío"},
+fr:{n:"Français",h1:"Votre semaine de publications, planifiée en un geste.",biz:"Nom de l’entreprise",city:"Ville",niche:"Que vendez-vous ?",nn:["Mode et tissus","Cuisine et snacks","Beauté et coiffure","Téléphones et gadgets"],posts:"Collez vos dernières publications (une par ligne)",go:"Planifier ma semaine",demo:"Mode démo : les plans viennent de modèles, pas d’une IA en direct.",empty:"Votre plan s’affichera ici. Touchez « Planifier ma semaine ».",plan:"Plan de la semaine pour ",style:"Votre style de contenu",read:"publications lues",words:"mots par publication",emoji:"utilisent des emojis",ask:"avec question",copy:"Copier la légende",copied:"Copié",best:"Meilleure heure",t1:"Ajoutez le prix dans plus de publications. C’est la première question des clients.",t2:"Posez une question dans certaines publications pour obtenir plus de commentaires.",p:["la mode","la cuisine","la beauté","la tech"],h:["Dans les coulisses : comment tout se fait","{P} : nouveautés de la semaine, glissez pour voir","Que présenter ensuite ? Vous choisissez","Trois conseils rapides sur {p}","Ce qu’un client a dit de nous cette semaine","Tarifs et comment commander, enregistrez ce post","Horaires et dernières commandes du week-end"],c:["Écrivez-nous pour commander","Touchez le lien en bio","Commentez « PRIX » et nous répondrons","Partagez avec quelqu’un qui en a besoin"],loc:"Basés à {c}, avec livraison"},
+pt:{n:"Português",h1:"Sua semana de posts, planejada em um toque.",biz:"Nome do negócio",city:"Cidade",niche:"O que você vende?",nn:["Moda e tecidos","Comida e lanches","Beleza e cabelo","Celulares e gadgets"],posts:"Cole seus últimos posts (um por linha)",go:"Planejar minha semana",demo:"Modo demo: os planos vêm de modelos prontos, não de uma IA ao vivo.",empty:"Seu plano aparecerá aqui. Toque em “Planejar minha semana”.",plan:"Plano da semana de ",style:"Seu estilo de conteúdo",read:"posts lidos",words:"palavras por post",emoji:"usam emoji",ask:"com pergunta",copy:"Copiar legenda",copied:"Copiado",best:"Melhor horário",t1:"Coloque o preço em mais posts. É a primeira coisa que perguntam.",t2:"Faça uma pergunta em alguns posts para ganhar mais comentários.",p:["moda","culinária","beleza","tecnologia"],h:["Bastidores: como tudo acontece","{P}: novidades da semana, deslize para ver mais","Qual devemos mostrar a seguir? Você escolhe","Três dicas rápidas sobre {p}","O que um cliente disse sobre nós esta semana","Preços e como pedir, salve este post","Horário de funcionamento e últimos pedidos do fim de semana"],c:["Chame no direct para pedir","Toque no link da bio","Comente “PREÇO” e responderemos","Compartilhe com quem precisa"],loc:"Em {c}, com entrega"},
+de:{n:"Deutsch",h1:"Ihre Beitragswoche, in einem Tipp geplant.",biz:"Name des Unternehmens",city:"Stadt",niche:"Was verkaufen Sie?",nn:["Mode und Stoffe","Essen und Snacks","Beauty und Haare","Handys und Gadgets"],posts:"Fügen Sie Ihre letzten Beiträge ein (einer pro Zeile)",go:"Meine Woche planen",demo:"Demo-Modus: Pläne stammen aus Vorlagen, nicht aus einer Live-KI.",empty:"Ihr Plan erscheint hier. Tippen Sie auf „Meine Woche planen“.",plan:"Wochenplan für ",style:"Ihr Content-Stil",read:"Beiträge gelesen",words:"Wörter pro Beitrag",emoji:"nutzen Emojis",ask:"mit Frage",copy:"Text kopieren",copied:"Kopiert",best:"Beste Zeit",t1:"Nennen Sie in mehr Beiträgen den Preis. Danach wird zuerst gefragt.",t2:"Stellen Sie in manchen Beiträgen eine Frage, um mehr Kommentare zu bekommen.",p:["Mode","Essen","Beauty","Technik"],h:["Hinter den Kulissen: So entsteht alles","{P}: Neuheiten der Woche, wischen zum Ansehen","Was zeigen wir als Nächstes? Sie entscheiden","Drei schnelle Tipps zu {p}","Was ein Kunde diese Woche über uns sagte","Preise und Bestellung, Beitrag speichern","Öffnungszeiten und letzte Bestellungen am Wochenende"],c:["Schreiben Sie uns zum Bestellen","Tippen Sie auf den Link in der Bio","Kommentieren Sie „PREIS“, wir antworten","Teilen Sie es mit jemandem, der es braucht"],loc:"Wir sitzen in {c} und liefern"},
+sw:{n:"Kiswahili",h1:"Wiki yako ya machapisho, imepangwa kwa mguso mmoja.",biz:"Jina la biashara",city:"Jiji",niche:"Unauza nini?",nn:["Mitindo na vitambaa","Chakula na vitafunio","Urembo na nywele","Simu na vifaa vya teknolojia"],posts:"Bandika machapisho yako ya mwisho (kimoja kwa kila mstari)",go:"Panga wiki yangu",demo:"Hali ya onyesho: mipango inatoka kwa violezo, si AI ya moja kwa moja.",empty:"Mpango wako utaonekana hapa. Gusa “Panga wiki yangu”.",plan:"Mpango wa wiki wa ",style:"Mtindo wako wa maudhui",read:"machapisho yaliyosomwa",words:"maneno kwa chapisho",emoji:"hutumia emoji",ask:"yenye swali",copy:"Nakili manukuu",copied:"Imenakiliwa",best:"Wakati bora",t1:"Weka bei kwenye machapisho zaidi. Ndilo swali la kwanza la wateja.",t2:"Uliza swali kwenye baadhi ya machapisho upate maoni zaidi.",p:["mitindo","chakula","urembo","teknolojia"],h:["Nyuma ya pazia: jinsi kila kitu kinavyofanyika","{P}: mapya ya wiki hii, telezesha kuona zaidi","Tuonyeshe kipi kinachofuata? Chagua wewe","Vidokezo vitatu vya haraka kuhusu {p}","Mteja alisema nini kutuhusu wiki hii","Bei na jinsi ya kuagiza, hifadhi chapisho hili","Saa za kufungua na oda za mwisho wikendi hii"],c:["Tutumie ujumbe ili kuagiza","Gusa kiungo kwenye wasifu","Andika “BEI” nasi tutajibu","Mshirikishe anayehitaji"],loc:"Tuko {c} na tunafikisha bidhaa"},
+hi:{n:"हिन्दी",h1:"आपके हफ़्ते की पोस्ट, एक टैप में तैयार।",biz:"व्यवसाय का नाम",city:"शहर",niche:"आप क्या बेचते हैं?",nn:["फ़ैशन और कपड़े","खाना और स्नैक्स","ब्यूटी और बाल","फ़ोन और गैजेट"],posts:"अपनी पिछली पोस्ट चिपकाएँ (हर लाइन में एक)",go:"मेरा हफ़्ता प्लान करें",demo:"डेमो मोड: प्लान तैयार टेम्पलेट से बनते हैं, लाइव AI से नहीं।",empty:"आपका प्लान यहाँ दिखेगा। “मेरा हफ़्ता प्लान करें” दबाएँ।",plan:"इस हफ़्ते का प्लान: ",style:"आपकी कंटेंट शैली",read:"पोस्ट पढ़ी गईं",words:"शब्द प्रति पोस्ट",emoji:"इमोजी इस्तेमाल करती हैं",ask:"सवाल वाली",copy:"कैप्शन कॉपी करें",copied:"कॉपी हुआ",best:"सबसे अच्छा समय",t1:"ज़्यादा पोस्ट में कीमत लिखें। ग्राहक सबसे पहले यही पूछते हैं।",t2:"कुछ पोस्ट में सवाल पूछें ताकि ज़्यादा कमेंट आएँ।",p:["फ़ैशन","खाना","ब्यूटी","टेक"],h:["पर्दे के पीछे: सब कुछ कैसे होता है","{P}: इस हफ़्ते का नया, स्वाइप करके देखें","अगला क्या दिखाएँ? आप चुनें","{p} पर तीन आसान सुझाव","इस हफ़्ते एक ग्राहक ने हमारे बारे में क्या कहा","कीमत और ऑर्डर कैसे करें, यह पोस्ट सेव करें","खुलने का समय और वीकेंड के आख़िरी ऑर्डर"],c:["ऑर्डर के लिए हमें मैसेज करें","बायो में दिया लिंक दबाएँ","“PRICE” कमेंट करें, हम जवाब देंगे","किसी ज़रूरतमंद को शेयर करें"],loc:"हम {c} में हैं और डिलीवरी करते हैं"},
+ar:{n:"العربية",rtl:1,h1:"أسبوع منشوراتك مخطط بلمسة واحدة.",biz:"اسم النشاط",city:"المدينة",niche:"ماذا تبيع؟",nn:["الأزياء والأقمشة","الطعام والوجبات الخفيفة","الجمال والشعر","الهواتف والأجهزة"],posts:"الصق آخر منشوراتك (منشور في كل سطر)",go:"خطط أسبوعي",demo:"وضع تجريبي: الخطط من قوالب جاهزة وليس من ذكاء اصطناعي مباشر.",empty:"ستظهر خطتك هنا. اضغط «خطط أسبوعي».",plan:"خطة الأسبوع لـ ",style:"أسلوب محتواك",read:"منشورات قُرئت",words:"كلمات لكل منشور",emoji:"تستخدم الرموز التعبيرية",ask:"فيها سؤال",copy:"انسخ النص",copied:"تم النسخ",best:"أفضل وقت",t1:"اذكر السعر في منشورات أكثر، فهو أول ما يسأل عنه الزبائن.",t2:"اطرح سؤالًا في بعض المنشورات لتحصل على تعليقات أكثر.",p:["الموضة","الطعام","الجمال","التقنية"],h:["خلف الكواليس: كيف يتم كل شيء","{P}: جديد هذا الأسبوع، اسحب لتشاهد المزيد","ماذا نعرض بعد ذلك؟ أنت تختار","ثلاث نصائح سريعة عن {p}","ماذا قال أحد الزبائن عنا هذا الأسبوع","الأسعار وطريقة الطلب، احفظ المنشور","ساعات العمل وآخر الطلبات لنهاية الأسبوع"],c:["راسلنا للطلب","اضغط على الرابط في الصفحة الشخصية","اكتب «السعر» في التعليقات وسنرد عليك","شاركه مع من يحتاجه"],loc:"نحن في {c} ونوصّل الطلبات"}
+};
+var NICHES=["fashion","food","beauty","gadgets"];
+var FMT=["Reel","Carousel","Story poll","Reel","Post","Carousel","Story"];
+var HOURS=[[19,30],[12,30],[18,0],[20,0],[17,30],[11,0],[19,0]];
+var lang="en",built=false;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function cap1(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+var sel=$("lang");
+Object.keys(LANGS).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=LANGS[k].n;sel.appendChild(o)});
+var nav=(navigator.language||"en").slice(0,2);
+if(LANGS[nav])lang=nav;
+sel.value=lang;
+sel.onchange=function(){lang=sel.value;apply();if(built)generate()};
+function apply(){
+var L=LANGS[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=L.rtl?"rtl":"ltr";
+document.querySelectorAll("[data-k]").forEach(function(e){e.textContent=L[e.dataset.k]});
+var ns=$("niche"),cur=ns.value||"fashion";
+ns.innerHTML="";
+NICHES.forEach(function(k,i){var o=document.createElement("option");o.value=k;o.textContent=L.nn[i];ns.appendChild(o)});
+ns.value=cur;
+if(!built)$("out").innerHTML='<div class="panel empty">'+esc(L.empty)+'</div>';
+}
+function analyse(txt){
+var lines=txt.split("\n").map(function(s){return s.trim()}).filter(Boolean);
+if(!lines.length)return null;
+var words=0,emoji=0,q=0,price=0,freq={};
+lines.forEach(function(l){
+var w=l.toLowerCase().replace(/[^\p{L}\s]/gu," ").split(/\s+/).filter(Boolean);
+words+=w.length;
+if(/[\u{1F300}-\u{1FAFF}\u2764\u2728]/u.test(l))emoji++;
+if(/[?？؟]/.test(l))q++;
+if(/\d/.test(l))price++;
+w.forEach(function(x){if(x.length>4)freq[x]=(freq[x]||0)+1})});
+var top=Object.keys(freq).filter(function(k){return freq[k]>1}).sort(function(a,b){return freq[b]-freq[a]}).slice(0,5);
+return{n:lines.length,avg:Math.round(words/lines.length),emoji:Math.round(100*emoji/lines.length),q:q,price:price,top:top};
+}
+function dnaHTML(d){
+var L=LANGS[lang],tip="";
+if(d.price<d.n/2)tip=L.t1;else if(d.q===0)tip=L.t2;
+return '<h2>'+esc(L.style)+'</h2><div class="stats"><div><b>'+d.n+'</b>'+esc(L.read)+'</div><div><b>'+d.avg+'</b>'+esc(L.words)+'</div><div><b>'+d.emoji+'%</b>'+esc(L.emoji)+'</div><div><b>'+d.q+'</b>'+esc(L.ask)+'</div></div>'+
+(d.top.length?'<div class="chips">'+d.top.map(function(w){return'<span class="chip">'+esc(w)+'</span>'}).join("")+'</div>':"")+
+(tip?'<p class="hint">'+esc(tip)+'</p>':"");
+}
+function build(){
+built=true;
+var L=LANGS[lang];
+var biz=$("biz").value.trim()||"Ashdam AI",city=$("city").value.trim()||"…";
+var ni=NICHES.indexOf($("niche").value),p=L.p[ni];
+var d=analyse($("posts").value),useEmoji=!d||d.emoji>=40,dna=$("dna");
+if(d){dna.style.display="block";dna.innerHTML=dnaHTML(d)}else{dna.style.display="none"}
+var html='<h2>'+esc(L.plan+biz)+'</h2><div class="days">';
+window.caps=[];
+L.h.forEach(function(h,i){
+var hook=h.replace("{P}",cap1(p)).replace("{p}",p);
+var dt=new Date(2026,0,5+i),day=dt.toLocaleDateString(lang,{weekday:"short"});
+var tm=new Date(2026,0,5,HOURS[i][0],HOURS[i][1]).toLocaleTimeString(lang,{hour:"numeric",minute:"2-digit"});
+var cap=hook+(useEmoji?" 🔥":"")+"\n"+L.loc.replace("{c}",city)+". "+L.c[i%4]+(useEmoji?" 👇":"")+"\n\n"+biz;
+caps[i]=cap;
+html+='<article class="day"><div class="dn">'+esc(day)+'<small>'+esc(tm)+'</small></div><div><span class="fmt">'+FMT[i]+'</span><p class="hook">'+esc(hook)+'</p><p class="cap">'+esc(cap)+'</p><div class="row"><button class="copy" type="button" data-i="'+i+'">'+esc(L.copy)+'</button><span>'+esc(L.best)+': '+esc(tm)+'</span></div></div></article>';
+});
+$("out").innerHTML=html+"</div>";
+}
+var API="/api/plan";
+function cardsHTML(items){var L=LANGS[lang];window.caps=[];
+return '<div class="days">'+items.map(function(it,i){
+var day=new Date(2026,0,5+i).toLocaleDateString(lang,{weekday:"short"}),tm=it.best_time||"";
+window.caps[i]=it.caption;
+return '<article class="day"><div class="dn">'+esc(day)+'<small>'+esc(tm)+'</small></div><div><span class="fmt">'+esc(it.format)+'</span><p class="hook">'+esc(it.hook)+'</p><p class="cap">'+esc(it.caption)+'</p><div class="row"><button class="copy" type="button" data-i="'+i+'">'+esc(L.copy)+'</button><span>'+esc(L.best)+': '+esc(tm)+'</span></div></div></article>'}).join("")+'</div>'}
+async function generate(){
+built=true;
+var L=LANGS[lang],btn=$("go"),dm=document.querySelector('[data-k="demo"]');
+var biz=$("biz").value.trim(),d=analyse($("posts").value),dna=$("dna");
+if(d){dna.style.display="block";dna.innerHTML=dnaHTML(d)}else{dna.style.display="none"}
+$("out").innerHTML='<div class="panel empty">\u2026</div>';
+btn.disabled=true;
+try{
+var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},45000);
+var r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl.signal,body:JSON.stringify({business:biz,city:$("city").value.trim(),niche:$("niche").value,language:lang,posts:$("posts").value})});
+clearTimeout(to);
+if(!r.ok)throw 0;
+var data=await r.json();
+if(!data.posts||data.posts.length<7)throw 0;
+$("out").innerHTML='<h2>'+esc(L.plan+(biz||"Ashdam AI"))+'</h2>'+cardsHTML(data.posts);
+dm.style.display="none";
+}catch(e){build();dm.style.display=""}
+btn.disabled=false;
+}
+$("go").onclick=generate;
+$("out").addEventListener("click",function(e){
+var b=e.target.closest(".copy");if(!b)return;
+var t=caps[b.dataset.i],L=LANGS[lang];
+function done(){b.textContent=L.copied;setTimeout(function(){b.textContent=L.copy},1500)}
+function fb(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(y){}document.body.removeChild(ta)}
+try{navigator.clipboard.writeText(t).then(done,fb)}catch(x){fb()}
+});
+apply();
+</script>
+<script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body>
+</html>
